@@ -16,14 +16,53 @@
     showToast.t = setTimeout(() => toast.classList.remove('show'), 3000);
   };
 
-  /* ---------- Smooth scroll (Lenis, optional) ---------- */
+  /* ---------- Signature intro ----------
+     The name is drawn stroke by stroke like a pen signature, then the black
+     screen fades away, leaving the page where it is. Click to skip. */
   let lenis = null;
+  let introPlaying = false;
+  const introDone = new Promise((resolve) => {
+    const html = document.documentElement;
+    const intro = $('#intro');
+    if (!intro) return resolve(false);
+    if (!html.classList.contains('intro-on')) { intro.remove(); return resolve(false); }
+    introPlaying = true;
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    window.scrollTo(0, 0);
+
+    // Pen strokes: each draws in 480ms (CSS), starts spread evenly over 3.2s,
+    // then the intro fades out at 3.7s.
+    const pens = $$('mask path', intro);
+    const step = 3190 / Math.max(pens.length - 1, 1);
+    pens.forEach((p, i) => { p.style.animationDelay = `${Math.round(i * step)}ms`; });
+    intro.classList.add('go');
+
+    let lifted = false;
+    const lift = () => {
+      if (lifted) return;
+      lifted = true;
+      clearTimeout(timer);
+      intro.getAnimations({ subtree: true }).forEach((a) => a.finish());
+      html.classList.add('intro-lift');
+      html.classList.remove('intro-on');
+      introPlaying = false;
+      if (lenis) lenis.start();
+      resolve(true);
+      setTimeout(() => { intro.remove(); html.classList.remove('intro-lift'); }, 1100);
+    };
+    const timer = setTimeout(lift, 3700);
+    intro.addEventListener('click', lift);
+    addEventListener('keydown', lift, { once: true });
+  });
+
+  /* ---------- Smooth scroll (Lenis, optional) ---------- */
   if (!reduce) {
     const s = document.createElement('script');
     s.src = 'https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js';
     s.onload = () => {
       if (!window.Lenis) return;
       lenis = new window.Lenis({ duration: 1.1, smoothWheel: true });
+      if (introPlaying) lenis.stop();
       document.documentElement.classList.add('lenis');
       const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); };
       requestAnimationFrame(raf);
@@ -178,7 +217,8 @@
       wrapWords(el);
       el.classList.add('split');
       $$('.word', el).forEach((w, i) => w.style.setProperty('--wd', `${(i * STEP).toFixed(2)}s`));
-      splitIO.observe(el);
+      // wait for the signature intro; start while the page is still rising
+      introDone.then((played) => setTimeout(() => splitIO.observe(el), played ? 350 : 0));
     });
 
     // Everything below: words fill in one by one, tied to the scroll position (and un-fill on the way back up)
