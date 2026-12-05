@@ -28,7 +28,7 @@ Then open http://localhost:8765.
 
 ## Updating styles or scripts
 
-`index.html` links the CSS and JS with a version query (`style.css?v=42`).
+`index.html` links the CSS and JS with a version query (`style.css?v=46`).
 After editing either file, raise the number so browsers load the new copy instead of a cached one.
 
 ## Deploy

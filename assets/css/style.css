@@ -757,10 +757,10 @@ main, .footer, .nav { position: relative; z-index: 2; }
   --glass-shadow: 0 1px 0 0 rgb(255 255 255 / 0.04) inset, 0 0 0 1px var(--glass-hairline), 0 18px 40px -24px rgb(0 0 0 / 0.7);
   --shadow-hover: 0 1px 0 0 rgb(255 255 255 / 0.06) inset, 0 0 0 1px rgb(170 175 195 / 0.18), 0 30px 60px -24px rgb(0 0 0 / 0.8);
 
-  --aurora-a: rgb(55 180 210 / 0.10);   /* sky-teal, top-left */
-  --aurora-b: rgb(75 165 240 / 0.13);   /* sky blue, top-right */
-  --aurora-c: rgb(30 200 200 / 0.08);   /* turquoise, bottom */
-  --aurora-d: rgb(255 165 115 / 0.05);  /* soft peach, centre */
+  --aurora-a: rgb(55 180 210 / 0.22);   /* sky-teal, top-left */
+  --aurora-b: rgb(75 165 240 / 0.26);   /* sky blue, top-right */
+  --aurora-c: rgb(30 200 200 / 0.17);   /* turquoise, bottom */
+  --aurora-d: rgb(255 165 115 / 0.10);  /* soft peach, centre */
 
   --tint: #17191f;
   --dot: rgb(170 175 195 / 0.12);
