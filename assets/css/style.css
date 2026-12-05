@@ -332,6 +332,106 @@ main, .footer, .nav { position: relative; z-index: 2; }
 .chips--sm li { font-size: 12px; padding: 4px 10px; }
 
 /* ---------- Work (editorial 2-col, image + ghost numeral) ---------- */
+/* ---------- Featured projects (same layout and frames as midheavenstudios.com) ----------
+   12-column rows: screenshot spans 7 columns, story 5; even rows swap sides. */
+.features {
+  display: flex; flex-direction: column; gap: clamp(60px, 8vw, 110px); margin-bottom: clamp(88px, 10vw, 136px);
+  /* same content width as midheavenstudios.com, so the frames come out the same size */
+  /* --sbw (scrollbar width) is set by app.js, so this matches their 100%-of-page width */
+  width: min(1240px, 100vw - var(--sbw, 0px) - 2 * clamp(20px, 5vw, 48px)); position: relative; left: 50%; translate: -50% 0;
+}
+.work--feature { display: grid; grid-template-columns: repeat(12, 1fr); gap: 0 clamp(24px, 4vw, 56px); align-items: center; }
+.work--feature > * { min-width: 0; }
+.work--feature .shot-wrap { grid-column: 1 / 8; position: relative; }
+.work--feature .shot-wrap a { display: block; text-decoration: none; }
+.work--feature .work__info { grid-column: 8 / 13; margin-top: 0; }
+.work--feature:nth-child(even) .shot-wrap { grid-column: 6 / 13; grid-row: 1; }
+.work--feature:nth-child(even) .work__info { grid-column: 1 / 6; grid-row: 1; }
+.work--feature h3 { font-size: clamp(32px, 3.6vw, 48px); }
+.work--feature .work__info > p { font-size: 16px; line-height: 1.7; }
+
+/* Mac window: tilted slightly in 3D, straightens and lifts on hover */
+.mac-window {
+  --mac-bar: #e8e6e1; --mac-border: rgb(0 0 0 / 0.12);
+  --mac-shadow: 0 32px 80px -16px rgb(0 0 0 / 0.28), 0 8px 24px -6px rgb(0 0 0 / 0.14);
+  position: relative; border-radius: 12px;
+  transform: perspective(1200px) rotateX(3deg) rotateY(-1.5deg) scale(1);
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: var(--mac-shadow);
+}
+[data-theme="dark"] .mac-window {
+  --mac-bar: #2c2c2e; --mac-border: rgb(255 255 255 / 0.1);
+  --mac-shadow: 0 32px 80px -16px rgb(0 0 0 / 0.55), 0 8px 24px -6px rgb(0 0 0 / 0.35);
+}
+.mac-window:hover {
+  transform: perspective(1200px) rotateX(0deg) rotateY(0deg) scale(1.03);
+  box-shadow: 0 48px 110px -20px rgb(0 0 0 / 0.35), 0 16px 40px -8px rgb(0 0 0 / 0.18);
+}
+.mac-titlebar {
+  position: relative; z-index: 2; display: flex; align-items: center; gap: 8px;
+  height: 32px; padding: 0 14px; background: var(--mac-bar);
+  border: 1px solid var(--mac-border); border-bottom: none; border-radius: 12px 12px 0 0;
+}
+.mac-dot { position: relative; width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; box-shadow: inset 0 -1px 0 rgb(0 0 0 / 0.2); }
+.mac-dot::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: rgb(0 0 0 / 0.15); opacity: 0; transition: opacity 0.2s; }
+.mac-window:hover .mac-dot::after { opacity: 1; }
+.mac-dot-red { background: #ff5f57; }
+.mac-dot-yellow { background: #febc2e; }
+.mac-dot-green { background: #28c840; }
+.mac-screen {
+  position: relative; overflow: hidden; background: var(--surface-2);
+  border: 1px solid var(--mac-border); border-top: none; border-radius: 0 0 12px 12px;
+}
+.mac-screen img { display: block; width: 100%; height: auto; object-fit: contain; object-position: center; }
+.mac-window--wide .mac-screen img { aspect-ratio: 2.1 / 1; object-fit: cover; }
+.mac-screen .plat {
+  position: absolute; left: 14px; top: 14px; z-index: 2;
+  padding: 5px 12px; border-radius: 100px; border: 1px solid rgb(255 255 255 / 0.15);
+  background: rgb(15 23 42 / 0.75); color: #fff; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  font: 600 10px var(--f-mono); letter-spacing: 0.1em; text-transform: uppercase;
+}
+.mac-screen .badge {
+  position: absolute; left: 14px; bottom: 14px; z-index: 2;
+  display: inline-flex; align-items: center; padding: 7px 14px; border-radius: 100px;
+  background: linear-gradient(135deg, var(--saffron), var(--pink)); color: #fff;
+  font: 700 11px var(--f-mono); letter-spacing: 0.06em; text-transform: uppercase;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.25);
+}
+
+/* iPhone 15 frame: every size is in device points (the body is 433pt wide) */
+.phone-preview { width: min(100%, 280px); margin: 0 auto; container-type: inline-size; transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+.phone-preview:hover { transform: scale(1.03); }
+.phone-body {
+  --pt: calc(100cqw / 433);
+  position: relative; padding: calc(20 * var(--pt)); border-radius: calc(75 * var(--pt)); background: #000;
+  box-shadow:
+    inset 0 0 0 calc(4 * var(--pt)) #2c2d31,
+    inset 0 0 0 calc(5.5 * var(--pt)) #5a5b60,
+    0 0 0 1px rgb(255 255 255 / 0.14),
+    0 36px 90px -24px rgb(0 0 0 / 0.72);
+}
+.phone-screen { position: relative; overflow: hidden; border-radius: calc(55 * var(--pt)); background: #090909; }
+.phone-screen img { display: block; width: 100%; height: auto; }
+.phone-status {
+  display: grid; grid-template-columns: 1fr calc(126 * var(--pt)) 1fr; align-items: center; justify-items: center;
+  height: calc(54 * var(--pt)); padding-top: calc(5 * var(--pt)); color: #fff;
+}
+.phone-time { font: 600 calc(17 * var(--pt))/1 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; letter-spacing: -0.02em; }
+.phone-island { width: 100%; height: calc(37 * var(--pt)); border-radius: 999px; background: #000; }
+.phone-status-icons { display: flex; align-items: center; gap: calc(6 * var(--pt)); }
+.phone-status-icons svg { display: block; width: auto; height: calc(12 * var(--pt)); }
+.phone-btn {
+  position: absolute; left: calc(-2.5 * var(--pt)); width: calc(3 * var(--pt));
+  border-radius: calc(2 * var(--pt)) 0 0 calc(2 * var(--pt)); background: linear-gradient(90deg, #5a5b60, #1d1e21);
+}
+.phone-btn-silent { top: calc(118 * var(--pt)); height: calc(26 * var(--pt)); }
+.phone-btn-vol-up { top: calc(172 * var(--pt)); height: calc(48 * var(--pt)); }
+.phone-btn-vol-down { top: calc(232 * var(--pt)); height: calc(48 * var(--pt)); }
+.phone-btn-power {
+  top: calc(205 * var(--pt)); left: auto; right: calc(-2.5 * var(--pt)); height: calc(78 * var(--pt));
+  border-radius: 0 calc(2 * var(--pt)) calc(2 * var(--pt)) 0; background: linear-gradient(90deg, #1d1e21, #5a5b60);
+}
 .works { display: grid; grid-template-columns: repeat(2, 1fr); gap: 72px 56px; }
 .work__media { position: relative; display: block; overflow: hidden; border-radius: 4px; box-shadow: 0 0 0 1px var(--line); }
 .work__visual {
@@ -373,6 +473,9 @@ main, .footer, .nav { position: relative; z-index: 2; }
 .work__meta span { font: 500 10px/1.3 var(--f-mono); letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-3); }
 .work__meta span + span { opacity: 0.75; }
 .work__info > p { margin-top: 12px; font-size: 15px; line-height: 1.65; color: var(--ink-2); max-width: 52ch; }
+.work__info > p + p { margin-top: 8px; }
+.work__info > p strong { color: var(--ink); font-weight: 600; }
+
 .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 .tags li {
   font: 500 10px/1 var(--f-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-2);
@@ -696,6 +799,10 @@ main, .footer, .nav { position: relative; z-index: 2; }
   .about__grid { grid-template-columns: 1fr 340px; gap: 36px; }
   .contact__grid { grid-template-columns: 1fr; gap: 32px; }
   .works { gap: 56px 32px; }
+  .work--feature { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .work--feature .shot-wrap, .work--feature:nth-child(even) .shot-wrap,
+  .work--feature .work__info, .work--feature:nth-child(even) .work__info { grid-column: 1; grid-row: auto; }
+  .work--feature .work__info, .work--feature:nth-child(even) .work__info { margin-top: 24px; }
 }
 @media (max-width: 860px) {
   .nav__links, .nav__right { display: none; }
@@ -733,6 +840,8 @@ main, .footer, .nav { position: relative; z-index: 2; }
   .section { padding-top: 88px; }
 }
 @media (max-width: 560px) {
+  .phone-preview { width: min(100%, 250px); }
+  .mac-titlebar { height: 28px; }
   .container { padding-left: 16px; padding-right: 16px; }
   .form { grid-template-columns: 1fr; }
   .certs { grid-template-columns: 1fr; }
@@ -759,4 +868,6 @@ main, .footer, .nav { position: relative; z-index: 2; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
   .reveal { opacity: 1; transform: none; }
+  .mac-window { transform: none !important; }
+  .mac-window:hover, .phone-preview:hover { transform: scale(1.01) !important; }
 }

@@ -7,6 +7,11 @@
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 
+  /* ---------- Scrollbar width (CSS uses it to size the featured projects) ---------- */
+  const setSbw = () => document.documentElement.style.setProperty('--sbw', `${innerWidth - document.documentElement.clientWidth}px`);
+  setSbw();
+  new ResizeObserver(setSbw).observe(document.documentElement);
+
   /* ---------- Toast ---------- */
   const toast = $('#toast');
   const showToast = (msg) => {
@@ -230,6 +235,12 @@
     const scrubEls = $$('.section__title, .work__head + p, .tl__detail, .skill p, .about__text p, .contact .muted');
     scrubEls.forEach((el) => {
       wrapWords(el);
+      $$('.word', el).forEach((w) => {
+        const inner = document.createElement('span');
+        inner.className = 'wi';
+        inner.append(...w.childNodes);
+        w.append(inner);
+      });
       el.classList.add('scrub');
       el._words = $$('.word', el);
       el._p = -1;
@@ -247,12 +258,6 @@
       el._p = -1;
     });
     const reslice = () => scrubEls.forEach((el) => sliceGradients(el, '.wi'));
-      $$('.word', el).forEach((w) => {
-        const inner = document.createElement('span');
-        inner.className = 'wi';
-        inner.append(...w.childNodes);
-        w.append(inner);
-      });
     const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
     const easeOut = (t) => 1 - (1 - t) ** 3;
     let scrubQueued = false;
@@ -276,13 +281,13 @@
       });
     };
     const queueScrub = () => { if (!scrubQueued) { scrubQueued = true; requestAnimationFrame(scrub); } };
+    const relayout = () => { measureLines(); reslice(); scrub(); };
     addEventListener('scroll', queueScrub, { passive: true });
     let resizeT;
     addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout(relayout, 120); });
     addEventListener('themechange', reslice);
     (document.fonts ? document.fonts.ready : Promise.resolve()).then(relayout);
     relayout();
-    const relayout = () => { measureLines(); reslice(); scrub(); };
   }
 
   /* ---------- Counters ---------- */

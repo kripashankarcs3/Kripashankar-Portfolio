@@ -29,7 +29,7 @@
       }
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=35" />
+  <link rel="stylesheet" href="assets/css/style.css?v=42" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%230d0c10'/><text x='50' y='68' font-size='56' text-anchor='middle' fill='%23ff6b1a' font-family='Georgia,serif' font-style='italic'>K</text></svg>" />
 </head>
 <body>
@@ -153,19 +153,97 @@
         <a href="https://github.com/kripashankarcs3?tab=repositories" target="_blank" rel="noopener" class="ulink section__more">All projects on GitHub →</a>
       </div>
 
-      <div class="works">
-        <article class="work reveal" style="--pc: var(--saffron)">
-          <a href="https://app-alpha-virid-22.vercel.app" target="_blank" rel="noopener" class="work__media">
-            <div class="work__visual">
-              <div class="project__art art-1"><i></i><i></i><i></i></div>
-              <span class="work__num">01</span>
-            </div>
-            <span class="work__veil"><span>Open live app ↗</span></span>
-          </a>
+      <!-- Featured: big screenshot beside the story, sides alternate -->
+      <div class="features">
+        <article class="work work--feature reveal" style="--pc: var(--saffron)">
+          <div class="shot-wrap">
+            <a href="https://dfashion-rust.vercel.app" target="_blank" rel="noopener" aria-label="Open the live app">
+              <div class="mac-window mac-window--wide">
+                <div class="mac-titlebar" aria-hidden="true">
+                  <span class="mac-dot mac-dot-red"></span>
+                  <span class="mac-dot mac-dot-yellow"></span>
+                  <span class="mac-dot mac-dot-green"></span>
+                </div>
+                <div class="mac-screen">
+                  <img src="assets/img/work/dfashion.webp" alt="D'Fashion home page: AI personal styling, 'Discover the colours made for you'" width="1855" height="848" loading="lazy" decoding="async" />
+                  <span class="plat">Fashion-tech · Virtual try-on</span>
+                  <span class="badge">Try before you buy</span>
+                </div>
+              </div>
+            </a>
+          </div>
           <div class="work__info">
             <div class="work__head">
               <div>
                 <span class="work__idx">(01)</span>
+                <h3>D'Fashion</h3>
+              </div>
+              <div class="work__meta"><span>Fashion-tech · Virtual try-on</span><span>2026</span></div>
+            </div>
+            <p>A fashion-tech platform built around virtual try-on experiences. D'Fashion lets users visualise outfits on themselves before purchasing, making online shopping more interactive and personalised, built to bridge the gap between digital fashion discovery and real-world confidence.</p>
+            <ul class="tags"><li>React</li><li>TypeScript</li><li>Express</li><li>MongoDB</li><li>YouCam API</li></ul>
+            <div class="work__links"><a href="https://dfashion-rust.vercel.app" target="_blank" rel="noopener">Live ↗</a><a href="https://github.com/kripashankarcs3/d.fashion" target="_blank" rel="noopener">Source ↗</a></div>
+          </div>
+        </article>
+
+        <article class="work work--feature reveal" style="--pc: var(--saffron)">
+          <div class="shot-wrap">
+            <div class="phone-preview">
+              <div class="phone-body">
+                <span class="phone-btn phone-btn-silent" aria-hidden="true"></span>
+                <span class="phone-btn phone-btn-vol-up" aria-hidden="true"></span>
+                <span class="phone-btn phone-btn-vol-down" aria-hidden="true"></span>
+                <span class="phone-btn phone-btn-power" aria-hidden="true"></span>
+                <div class="phone-screen">
+                  <div class="phone-status" aria-hidden="true">
+                    <span class="phone-time">9:41</span>
+                    <span class="phone-island"></span>
+                    <span class="phone-status-icons">
+                      <svg viewBox="0 0 18 12" fill="#fff"><rect y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" width="3" height="12" rx="1"/></svg>
+                      <svg viewBox="0 0 16 12" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><path d="M1.2 4.2a9.6 9.6 0 0 1 13.6 0"/><path d="M3.8 6.9a6 6 0 0 1 8.4 0"/><circle cx="8" cy="10" r="1.2" fill="#fff" stroke="none"/></svg>
+                      <svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="22" height="11" rx="3.2" fill="none" stroke="#fff" stroke-opacity=".4"/><rect x="2" y="2" width="19" height="8" rx="1.8" fill="#fff"/><rect x="24" y="4" width="2" height="4" rx="1" fill="#fff" fill-opacity=".45"/></svg>
+                    </span>
+                  </div>
+                  <img src="assets/img/work/doordripp.webp" alt="DoorDripp mobile shopping app: collections, product picks, new arrivals and bottom navigation" width="879" height="1790" loading="lazy" decoding="async" />
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="work__info">
+            <div class="work__head">
+              <div>
+                <span class="work__idx">(02)</span>
+                <h3>DoorDripp</h3>
+              </div>
+              <div class="work__meta"><span>Mobile commerce</span><span>2026</span></div>
+            </div>
+            <p><strong>The brief:</strong> Create a polished mobile shopping experience for a fashion and accessories brand.</p>
+            <p><strong>What we delivered:</strong> A mobile storefront with curated collections, featured products, new arrivals, pricing and a persistent app-style navigation bar.</p>
+            <p><strong>Experience:</strong> Dark, editorial styling with warm gold accents puts product discovery front and centre.</p>
+          </div>
+        </article>
+
+        <article class="work work--feature reveal" style="--pc: var(--saffron)">
+          <div class="shot-wrap">
+            <a href="https://app-alpha-virid-22.vercel.app" target="_blank" rel="noopener" aria-label="Open the live app">
+              <div class="mac-window">
+                <div class="mac-titlebar" aria-hidden="true">
+                  <span class="mac-dot mac-dot-red"></span>
+                  <span class="mac-dot mac-dot-yellow"></span>
+                  <span class="mac-dot mac-dot-green"></span>
+                </div>
+                <div class="mac-screen">
+                  <img src="assets/img/work/reclaimagent.webp" alt="ReclaimAgent revenue recovery console: failed-payment cases, audit timeline, metrics and policy rules" width="1440" height="900" loading="lazy" decoding="async" />
+                  <span class="plat">AI agent · Fintech</span>
+                  <span class="badge">LLM proposes, policy decides</span>
+                </div>
+              </div>
+            </a>
+          </div>
+          <div class="work__info">
+            <div class="work__head">
+              <div>
+                <span class="work__idx">(03)</span>
                 <h3>ReclaimAgent</h3>
               </div>
               <div class="work__meta"><span>Razorpay Buildathon</span><span>2026</span></div>
@@ -175,19 +253,22 @@
             <div class="work__links"><a href="https://app-alpha-virid-22.vercel.app" target="_blank" rel="noopener">Live ↗</a><a href="https://github.com/kripashankarcs3/Reclaim-Agent" target="_blank" rel="noopener">Source ↗</a></div>
           </div>
         </article>
+      </div>
 
+      <!-- The rest: two-column grid -->
+      <div class="works">
         <article class="work reveal" style="--pc: var(--indigo)">
           <a href="https://0x-verdict.vercel.app" target="_blank" rel="noopener" class="work__media">
             <div class="work__visual">
               <div class="project__art art-2"><i></i><i></i><i></i><i></i></div>
-              <span class="work__num">02</span>
+              <span class="work__num">04</span>
             </div>
             <span class="work__veil"><span>Open live app ↗</span></span>
           </a>
           <div class="work__info">
             <div class="work__head">
               <div>
-                <span class="work__idx">(02)</span>
+                <span class="work__idx">(04)</span>
                 <h3>0xVerdict</h3>
               </div>
               <div class="work__meta"><span>Security · AI</span><span>2026</span></div>
@@ -202,14 +283,14 @@
           <a href="https://github.com/kripashankarcs3/MediTrack" target="_blank" rel="noopener" class="work__media">
             <div class="work__visual">
               <div class="project__art art-3"><i></i><i></i><i></i></div>
-              <span class="work__num">03</span>
+              <span class="work__num">05</span>
             </div>
             <span class="work__veil"><span>View source ↗</span></span>
           </a>
           <div class="work__info">
             <div class="work__head">
               <div>
-                <span class="work__idx">(03)</span>
+                <span class="work__idx">(05)</span>
                 <h3>MediTrack</h3>
               </div>
               <div class="work__meta"><span>DevFusion 3.0 · Finalist</span><span>2026</span></div>
@@ -224,14 +305,14 @@
           <a href="https://github.com/kripashankarcs3/AEGIS" target="_blank" rel="noopener" class="work__media">
             <div class="work__visual">
               <div class="project__art art-4"><i></i><i></i><i></i><i></i><i></i></div>
-              <span class="work__num">04</span>
+              <span class="work__num">06</span>
             </div>
             <span class="work__veil"><span>View source ↗</span></span>
           </a>
           <div class="work__info">
             <div class="work__head">
               <div>
-                <span class="work__idx">(04)</span>
+                <span class="work__idx">(06)</span>
                 <h3>AEGIS</h3>
               </div>
               <div class="work__meta"><span>Build.IT '26</span><span>2026</span></div>
@@ -242,40 +323,18 @@
           </div>
         </article>
 
-        <article class="work reveal" style="--pc: var(--saffron)">
-          <a href="https://dfashion-rust.vercel.app" target="_blank" rel="noopener" class="work__media">
-            <div class="work__visual">
-              <div class="project__art art-3"><i></i><i></i><i></i></div>
-              <span class="work__num">05</span>
-            </div>
-            <span class="work__veil"><span>Open live app ↗</span></span>
-          </a>
-          <div class="work__info">
-            <div class="work__head">
-              <div>
-                <span class="work__idx">(05)</span>
-                <h3>D'Fashion</h3>
-              </div>
-              <div class="work__meta"><span>YouCam API Hackathon</span><span>2026</span></div>
-            </div>
-            <p>Personal colour analysis from a single photo: it reads skin undertone, depth and contrast, finds your colour season, and lets you virtually try on outfits. Includes an LLM stylist.</p>
-            <ul class="tags"><li>React</li><li>TypeScript</li><li>Express</li><li>MongoDB</li><li>YouCam API</li></ul>
-            <div class="work__links"><a href="https://dfashion-rust.vercel.app" target="_blank" rel="noopener">Live ↗</a><a href="https://github.com/kripashankarcs3/d.fashion" target="_blank" rel="noopener">Source ↗</a></div>
-          </div>
-        </article>
-
         <article class="work reveal" style="--pc: var(--indigo)">
           <a href="https://github.com/kripashankarcs3/MandiOS" target="_blank" rel="noopener" class="work__media">
             <div class="work__visual">
               <div class="project__art art-1"><i></i><i></i><i></i></div>
-              <span class="work__num">06</span>
+              <span class="work__num">07</span>
             </div>
             <span class="work__veil"><span>View source ↗</span></span>
           </a>
           <div class="work__info">
             <div class="work__head">
               <div>
-                <span class="work__idx">(06)</span>
+                <span class="work__idx">(07)</span>
                 <h3>MandiOS</h3>
               </div>
               <div class="work__meta"><span>Bharat Agentic</span><span>2026</span></div>
@@ -515,6 +574,6 @@
 
   <div class="toast" id="toast"></div>
 
-    <script src="assets/js/app.js?v=35"></script>
+    <script src="assets/js/app.js?v=42"></script>
 </body>
 </html>
