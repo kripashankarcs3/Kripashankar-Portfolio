@@ -281,7 +281,11 @@ main, .footer, .nav { position: relative; z-index: 2; }
 }
 .split.in .word { opacity: 1; transform: none; filter: none; }
 /* Scroll-scrubbed words (opacity/offset set from app.js as you scroll) */
-.scrub .word { display: inline-block; opacity: 0.14; transform: translateY(0.3em); }
+/* Line reveal: each word is a mask; the text inside slides up into it.
+   clip-path (not overflow) keeps the normal baseline and line spacing; the negative
+   insets leave room for italics, accents and descenders. */
+.scrub .word { display: inline-block; clip-path: inset(-0.6em -0.25em -0.18em -0.25em); }
+.scrub .wi { display: inline-block; transform: translateY(125%); transform-origin: 0 100%; }
 /* gradient words carry their own slice of the gradient; a little room for the italic overhang */
 .word--grad { -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; padding-right: 0.08em; margin-right: -0.08em; }
 

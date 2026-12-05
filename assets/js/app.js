@@ -176,12 +176,13 @@
     // its own slice of the gradient, measured per line (matches box-decoration-break: clone).
     const sliceGradients = (el, unit = '.word') => {
       $$('*', el).forEach((p) => {
-        if (p.classList.contains('word') || p.classList.contains('ch')) return;
+        if (p.classList.contains('word') || p.classList.contains('wi') || p.classList.contains('ch')) return;
         p.style.background = ''; // read the live gradient (it changes with the theme)
         const cs = getComputedStyle(p), bg = cs.backgroundImage;
         if (bg === 'none' || (cs.backgroundClip !== 'text' && cs.webkitBackgroundClip !== 'text')) return;
         const words = $$(unit, p);
-        const rects = words.map((w) => w.getBoundingClientRect());
+        // layout boxes, not screen boxes: the words may be mid-tilt
+        const rects = words.map((w) => ({ top: w.offsetTop, left: w.offsetLeft, right: w.offsetLeft + w.offsetWidth }));
         const lines = {};
         rects.forEach((r) => {
           const k = Math.round(r.top);
@@ -221,7 +222,11 @@
       introDone.then((played) => setTimeout(() => splitIO.observe(el), played ? 350 : 0));
     });
 
-    // Everything below: words fill in one by one, tied to the scroll position (and un-fill on the way back up)
+    // Everything below: line reveal. Each line slides up out of a mask, one line after
+    // another, tied to the scroll position (and slides back down on the way up).
+    // Every word is its own mask (.word) with the moving text inside (.wi), so links and
+    // gradient words keep their markup; all words on a line move together, so it reads
+    // as one line rising.
     const scrubEls = $$('.section__title, .work__head + p, .tl__detail, .skill p, .about__text p, .contact .muted');
     scrubEls.forEach((el) => {
       wrapWords(el);
@@ -229,33 +234,55 @@
       el._words = $$('.word', el);
       el._p = -1;
     });
-    const reslice = () => scrubEls.forEach((el) => sliceGradients(el));
+    // group words into visual lines by their layout position (transforms don't affect it)
+    const measureLines = () => scrubEls.forEach((el) => {
+      const lines = [];
+      let top = null;
+      el._words.forEach((w) => {
+        const t = w.offsetTop;
+        if (top === null || Math.abs(t - top) > 4) { lines.push([]); top = t; }
+        lines[lines.length - 1].push(w.firstChild);
+      });
+      el._lines = lines;
+      el._p = -1;
+    });
+    const reslice = () => scrubEls.forEach((el) => sliceGradients(el, '.wi'));
+      $$('.word', el).forEach((w) => {
+        const inner = document.createElement('span');
+        inner.className = 'wi';
+        inner.append(...w.childNodes);
+        w.append(inner);
+      });
     const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
-    const SOFT = 4; // how many words fade at the same time
+    const easeOut = (t) => 1 - (1 - t) ** 3;
     let scrubQueued = false;
     const scrub = () => {
       scrubQueued = false;
-      const vh = innerHeight, start = vh * 0.9, end = vh * 0.55;
+      const vh = innerHeight, start = vh * 0.92, end = vh * 0.6;
       scrubEls.forEach((el) => {
         const r = el.getBoundingClientRect();
-        // 0 when the text's top reaches 90% of the screen, 1 when its bottom reaches 55%
+        // 0 when the text's top reaches 92% of the screen, 1 when its bottom reaches 60%
         const p = Math.round(clamp01((start - r.top) / (start - end + r.height)) * 400) / 400;
         if (p === el._p) return;
         el._p = p;
-        const n = el._words.length;
-        el._words.forEach((w, i) => {
-          const t = clamp01((p * (n + SOFT) - i) / SOFT);
-          w.style.opacity = (0.14 + 0.86 * t).toFixed(3);
-          w.style.transform = t === 1 ? '' : `translateY(${((1 - t) * 0.3).toFixed(3)}em)`;
+        const n = el._lines.length;
+        el._lines.forEach((line, i) => {
+          // each line takes ~1.2 line-slots to rise, so neighbours overlap a little
+          const t = easeOut(clamp01((p * (n + 0.8) - i) / 1.2));
+          const k = 1 - t;
+          const tf = t === 1 ? 'none' : `translateY(${(k * 125).toFixed(1)}%) rotate(${(k * 3).toFixed(2)}deg)`;
+          line.forEach((wi) => { wi.style.transform = tf; });
         });
       });
     };
     const queueScrub = () => { if (!scrubQueued) { scrubQueued = true; requestAnimationFrame(scrub); } };
     addEventListener('scroll', queueScrub, { passive: true });
-    addEventListener('resize', () => { reslice(); queueScrub(); });
+    let resizeT;
+    addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout(relayout, 120); });
     addEventListener('themechange', reslice);
-    (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { reslice(); scrub(); });
-    scrub();
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(relayout);
+    relayout();
+    const relayout = () => { measureLines(); reslice(); scrub(); };
   }
 
   /* ---------- Counters ---------- */
